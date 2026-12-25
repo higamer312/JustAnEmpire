@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "JustAnEmpire",
+  "short_name": "JustAnEmpire",
+  "version": "0.2.0",
+  "description": "A calm study command center for Canvas, Google Calendar, Anki, Quizlet, and Knowt flashcards, with Pip.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2kDHXDMlJtn0o010efw2eUSVhRffX6E/X1IaDMmBDuRNNe7cDXNDz2rkMaXmcuWN4pTfgpWdetIURETzXeLSqygjfBPo62kpw75hMNI/w0OzD1cGObG0TbZ/6NZkcK/y3pGXSTLB1tl0XZyGi2GJy0B6rGKGq9Up1vSfwNzQ4R366fgoEuZ0O7yK2gcNbBotY8hoOAKqZtqNZne0aOuTHmtIHwuQ5fuuBG538OMOgJob7ac/fI+6emsTl7SpPfZw24RKa3U9s3fWibNmTm8padKE8CARlve+sQ67P1L5uoiyN3oymKEL17MZv2u5jxOFUjiUvWmkr+QDEEEqxEGsCwIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "unlimitedStorage", "identity", "sidePanel"],
+  "host_permissions": ["https://www.googleapis.com/*", "http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "action": {
+    "default_title": "Open JustAnEmpire",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}
