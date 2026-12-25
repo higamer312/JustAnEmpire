@@ -33,6 +33,7 @@ try {
 } catch (error) {
   fail(`cannot read package.json: ${error instanceof Error ? error.message : String(error)}`)
 }
+if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) fail('package.json must contain a JSON object.')
 
 let manifest
 try {
@@ -40,9 +41,24 @@ try {
 } catch (error) {
   fail(`dist/manifest.json is not valid JSON: ${error instanceof Error ? error.message : String(error)}`)
 }
+if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+  fail('dist/manifest.json must contain a JSON object.')
+}
 
 if (manifest.manifest_version !== 3) fail('dist/manifest.json must be Manifest V3.')
-if (typeof manifest.version !== 'string' || !manifest.version.trim()) fail('dist/manifest.json has no version.')
+
+/** Chrome accepts 1 to 4 dot-separated integers, each 0 to 65535. */
+function isChromeVersion(value) {
+  if (typeof value !== 'string' || !/^\d+(?:\.\d+){0,3}$/.test(value)) return false
+  return value.split('.').every((part) => Number(part) <= 65535)
+}
+
+if (!isChromeVersion(manifest.version)) {
+  fail(`manifest version "${manifest.version}" is not valid; use 1 to 4 dot-separated numbers (0-65535), like 0.2.0.`)
+}
+if (!isChromeVersion(pkg.version)) {
+  fail(`package.json version "${pkg.version}" is not valid; use 1 to 4 dot-separated numbers (0-65535), like 0.2.0.`)
+}
 if (manifest.version !== pkg.version) {
   fail(
     `version mismatch: manifest.json has ${manifest.version} but package.json has ${pkg.version}. ` +

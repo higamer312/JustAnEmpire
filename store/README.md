@@ -102,11 +102,22 @@ personal communications, location, web history, and user activity. JustAnEmpire
 handles none of those; it has no analytics, does not record browsing, and does
 not read pages.
 
-Some dashboard versions ask a follow-up for each ticked type about where the
-data goes. For all three, the answer is the same: the data is stored on the
-device and sent only to the service the user connects (their Canvas server for
-Canvas data, Google APIs for Google Calendar data). It is never sent to the
-developer, and AnkiConnect traffic stays on the user's computer.
+Some dashboard versions ask a follow-up for each ticked type: "used locally
+only" or "transferred off the device". Answer per type:
+
+- **Personally identifiable information:** used locally only. The Canvas
+  profile name and Google account email come from the services the user
+  connects and stay on the device.
+- **Authentication information:** transferred only to the service the user
+  connects: the Canvas token to their Canvas server, the Google token to Google
+  APIs.
+- **Website content:** read from the connected service or imported files and
+  stored locally; a task title and note go to Google Calendar only when the
+  user chooses "Add to Google Calendar".
+
+Nothing is sent to the developer, and AnkiConnect traffic stays on the user's
+computer. If the dashboard's options have different names, pick the one that
+matches these facts.
 
 ### Certification
 
@@ -150,9 +161,14 @@ Source code: https://github.com/higamer312/JustAnEmpire
 
 Check that the packaged version is the one you want (0.2.0 for the first upload),
 then choose **Submit for review**. Google reviews the item before it appears in
-the store. If the review asks for changes, edit the listing, the privacy
-answers, or the code, rebuild and repackage, upload the new ZIP, and submit
-again.
+the store.
+
+If the review asks for changes and you change the code, raise `version` in both
+`public/manifest.json` and `package.json` to a higher number first, then run
+`bun run build && bun run package` and upload the new ZIP. The store rejects an
+upload whose version is not higher than the version already uploaded, even when
+the earlier package was only a draft or was rejected. If you only change listing
+text or privacy answers, edit them in the dashboard and submit again.
 
 ## Later updates
 

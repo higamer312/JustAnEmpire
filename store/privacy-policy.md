@@ -75,7 +75,8 @@ Your data stays on your computer until you delete it:
 - In the extension, open **Settings → Data** to reset your data or replace it
   from a backup.
 - To delete a connection, use **Disconnect** in **Settings → Connections**.
-- Removing or disabling the extension deletes its local storage.
+- Removing (uninstalling) the extension deletes its local storage. Disabling
+  it keeps the data for when you enable it again.
 - JSON exports you create are saved where you choose; delete them like any
   other file.
 
