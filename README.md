@@ -65,6 +65,20 @@ ngbddlobacnblidllmfpaioebpgnjdfh
 
 Keep using the same `dist/` folder and key when you reload the extension.
 
+### Package for the Chrome Web Store
+
+```sh
+bun run build
+bun run package
+```
+
+`bun run package` checks the built extension and writes
+`release/justanempire-<version>.zip` with `manifest.json` at the root of the
+zip. The manifest inside the zip has no development `key` field, so the Chrome
+Web Store assigns the extension ID on the first upload. See
+[`store/README.md`](store/README.md) for the upload checklist, listing text,
+permission explanations, privacy policy, and store images.
+
 ### Live preview (web)
 
 ```sh
@@ -123,6 +137,13 @@ a public identifier, not a secret.
    the Client ID, and choose **Connect Google Calendar**. Approve the Google
    consent screen. Your primary calendar syncs right away; pick another
    calendar in Settings and choose **Sync calendar** to switch.
+
+The redirect URI above belongs to the unpacked build, whose ID is pinned by the
+`key` field in the manifest. A copy installed from the Chrome Web Store has the
+store's item ID instead. Open **Settings → Connections → Google Calendar** in
+that copy to see and copy its redirect URI
+(`https://<item-id>.chromiumapp.org/oauth2`), and add it to the same Google
+Cloud OAuth client.
 
 The extension asks for `openid email`,
 `https://www.googleapis.com/auth/calendar.events`, and
@@ -207,7 +228,9 @@ PDF.js; the file is not uploaded. It can also read pasted text or a `.txt` /
 | Optional `https://*/*` | Requested at runtime only for the Canvas address you enter. |
 
 The extension overrides Chrome's new tab with `newtab.html`. Remove or disable
-the extension to restore Chrome's default new tab.
+the extension to restore Chrome's default new tab. Paste-ready permission
+justifications for the Chrome Web Store are in
+[`store/permissions.md`](store/permissions.md).
 
 ## Keyboard shortcuts
 
@@ -235,6 +258,8 @@ set priority.
   are bundled for offline use.
 - Removing the extension removes its local storage. Export your data first from
   **Settings → Data**.
+- The public privacy policy for the store listing is in
+  [`store/privacy-policy.md`](store/privacy-policy.md).
 
 ## Project layout
 
@@ -249,6 +274,10 @@ set priority.
   round, and Anki / Quizlet / Knowt import tabs.
 - `src/lib/platform.ts`: Chrome extension APIs with web-preview fallbacks.
 - `src/data.ts`, `src/app/store.ts`: types, seed data, reducer, and storage.
+- `scripts/package.mjs`: checks `dist/` and writes the Chrome Web Store zip to
+  `release/`.
+- `store/`: Chrome Web Store listing, permission explanations, privacy policy,
+  upload checklist, screenshots, and small promo tile.
 - `public/manifest.json`, `public/background.js`: extension manifest and service
   worker.
 - `public/brand/`, `public/pip/`, `public/icons/`: brand art, Pip expressions,
@@ -270,3 +299,6 @@ set priority.
 - Google OAuth in Testing mode needs your Google account listed as a test user.
 - Calendar sync is one-way for events (import) and one-way for pushes (create);
   edits and deletes in Google Calendar are not mirrored back.
+- The Chrome Web Store package and listing files are ready, but the item has
+  not been uploaded or reviewed by Google. Follow `store/README.md` to upload
+  it.
